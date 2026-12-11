@@ -21,32 +21,40 @@ YDS, YÖKDİL, TOEFL ve IELTS hazırlığı için geliştirilmiş, **SuperMemo S
 
 ## 🚀 Projeyi Çalıştırma
 
-### 1. Web Uygulamasını Başlatın
-```powershell
-npm.cmd start
+**Gereksinim:** [Node.js](https://nodejs.org) 20 veya üzeri.
+
+### 0. İndirin ve kurun
+```bash
+git clone https://github.com/ozgekeskin/wordly.git
+cd wordly
+npm install
 ```
-*(veya `node server.js`)*
+Veritabanı (`data/wordly.db`) ilk çalıştırmada otomatik oluşur ve hazır kelime listesi yüklenir.
+
+### 1. Web Uygulamasını Başlatın
+```bash
+npm start
+```
 
 Sunucu başladıktan sonra tarayıcınızda açın:
-👉 **[http://localhost:3000](http://localhost:3000)** *(Port meşgulse otomatik olarak 3001'e geçer)*
+👉 **[http://localhost:3000](http://localhost:3000)** *(Port meşgulse otomatik olarak 3001'e geçer.)*
+
+> Windows PowerShell'de `npm` betik hatası verirse `npm.cmd start` şeklinde çalıştırın.
 
 ---
 
 ### 2. Otomatik Testleri Çalıştırma
-```powershell
-npm.cmd test
+```bash
+npm test
 ```
-*(veya `node --test test.js`)*
+Testler bellek içi geçici bir veritabanında çalışır; `data/wordly.db`'ye dokunmaz.
 
 ---
 
-Testler bellek içi geçici bir veritabanında çalışır; `data/wordly.db`'ye dokunmaz.
-
 ### 3. Terminal CLI Üzerinden Çalışma
-```powershell
-npm.cmd run cli
+```bash
+npm run cli
 ```
-*(veya `node cli.js`)*
 
 ---
 
