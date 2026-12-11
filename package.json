@@ -1,0 +1,19 @@
+﻿{
+  "name": "wordly-unified-app",
+  "version": "2.0.0",
+  "description": "Wordly Academic Vocabulary & Spaced Repetition (SRS) Full-Stack App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/test.js",
+    "cli": "node scripts/cli.js",
+    "import:txt": "node scripts/import_txt.js",
+    "import:list": "node scripts/import_list.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}

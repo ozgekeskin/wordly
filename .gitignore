@@ -1,0 +1,10 @@
+node_modules/
+# Kişisel veritabanı (kullanıcılar, şifre hash'leri) - GitHub'a gitmesin
+data/*.db
+data/*.db-shm
+data/*.db-wal
+.env
+*.log
+
+# Yerel ara� ayarlar�
+.claude/

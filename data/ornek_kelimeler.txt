@@ -1,0 +1,11 @@
+# Örnek Kelime Listesi (word - translation - example)
+abandon - terk etmek, vazgeçmek - They had to abandon the sinking ship.
+abundant - bol, bereketli - The region has abundant natural resources.
+accurate - doğru, kesin - We need accurate data before making a decision.
+acquire - edinmek, kazanmak - She acquired a good knowledge of English.
+adapt - uyum sağlamak, adapte olmak - Animals must adapt to extreme weather conditions.
+adequate - yeterli, kafi - The supply of food was adequate for the winter.
+adversity - güçlük, sıkıntı, felaket - Courage is tested in times of adversity.
+ambiguous - belirsiz, birden çok anlama gelen - His reply was ambiguous and left us confused.
+anticipate - beklemek, ummak, önceden sezmek - We anticipate a sharp increase in sales.
+approximate - yaklaşık, tahmini - The approximate cost of the project is ten thousand dollars.

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wordly | Akademik Kelime & SRS Uygulaması</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <!-- AUTHENTICATION SCREEN -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-panel">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">W</span><span>Wordly</span></a>
+      <div class="auth-copy">
+        <p class="eyebrow">AKADEMİK KELİME & ARALIKLI TEKRAR</p>
+        <h1>Bugünkü çalışmana<br>isminle başla.</h1>
+        <p>YDS, YÖKDİL ve Akademik İngilizce hedeflerin için akıllı aralıklı tekrar (SM-2) sistemi.</p>
+      </div>
+      <form class="login-form" id="login-form">
+        <label for="user-name" class="register-only">Adın</label>
+        <input id="user-name" name="name" class="register-only" type="text" placeholder="Örn. Elif" autocomplete="name" required>
+        
+        <label for="user-email">E-posta adresin</label>
+        <input id="user-email" name="email" type="email" placeholder="ornek@mail.com" autocomplete="email" required>
+        
+        <label for="user-password">Şifren</label>
+        <input id="user-password" name="password" type="password" placeholder="En az 6 karakter" autocomplete="current-password" minlength="6" required>
+        
+        <button class="primary-button" id="auth-submit" type="submit">Hesap oluştur ve başla <span>→</span></button>
+        <button class="secondary-button" id="demo-login-btn" type="button" style="width:100%; margin-top:8px; background:#334155; padding:11px; font-size:12px;">🚀 Hızlı Giriş Yap (Demo Hesabı)</button>
+        <small>Hesabın ve çalışma geçmişin SQLite veritabanında güvenle saklanır.</small>
+        <p class="auth-error" id="auth-error"></p>
+        <button class="auth-switch" id="auth-switch" type="button">Zaten hesabın var mı? Giriş yap</button>
+      </form>
+    </div>
+    <div class="auth-aside">
+      <span class="auth-mark">W</span>
+      <p>Kelime öğrenmek,<br><strong>doğru kelimeyi</strong><br>aralıklı tekrarlarla unutmamaktır.</p>
+      <small>YDS · YÖKDİL · TOEFL · IELTS</small>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Wordly ana sayfa"><span class="brand-mark">W</span><span>Wordly</span></a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a class="nav-item active" href="#dashboard" data-view="dashboard"><span class="nav-icon">⌂</span><span>Genel Bakış</span></a>
+        <a class="nav-item" href="#study" data-view="study"><span class="nav-icon">◒</span><span>Kelime Çalış</span></a>
+        <a class="nav-item" href="#focus" data-view="focus"><span class="nav-icon">✦</span><span>Odaklanma Modu</span></a>
+        <a class="nav-item" href="#practice" data-view="practice"><span class="nav-icon">✓</span><span>Alıştırmalar</span></a>
+        <a class="nav-item" href="#library" data-view="library"><span class="nav-icon">▤</span><span>Kütüphanem</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="focus-card" data-go="focus" style="cursor:pointer;" title="Odaklanma Moduna Geç">
+          <span class="focus-spark">✦</span>
+          <strong>Odaklanma Modu <span>↗</span></strong>
+          <p id="sidebar-focus-text">Bugünkü hedefin yükleniyor...</p>
+          <div class="mini-progress"><i id="sidebar-progress-bar" style="width: 0%;"></i></div>
+        </div>
+        <a class="nav-item" href="#settings" data-view="settings"><span class="nav-icon">⚙</span><span>Ayarlar</span></a>
+        <div class="user-row">
+          <div class="avatar" id="sidebar-avatar">W</div>
+          <div>
+            <strong id="sidebar-name">—</strong>
+            <small id="sidebar-exam">YDS Hazırlık</small>
+          </div>
+          <button class="logout-button" id="logout-button" type="button" title="Çıkış Yap">Çıkış</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" aria-label="Menüyü aç">☰</button>
+        <div class="breadcrumb"><span>Çalışma alanı</span><b>/</b><strong id="page-label">Genel Bakış</strong></div>
+        <div class="top-actions">
+          <div class="streak" title="Üst üste çalıştığın gün sayısı">
+            <span>🔥</span>
+            <div><strong id="streak-count">0</strong> <small>gün seri</small></div>
+          </div>
+          <div class="divider"></div>
+          <div class="exam-date">
+            <small id="top-exam">YDS 2026/1</small>
+            <strong><span id="days-left">—</span> <em id="days-left-label">gün kaldı</em></strong>
+          </div>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Temayı değiştir" title="Karanlık/Aydınlık Tema">☼</button>
+          <div class="top-avatar" id="top-avatar">W</div>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section class="view active-view" id="dashboard-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-date-text">GÜNCELLENİYOR...</p>
+            <h1>İyi çalışmalar, <span id="welcome-name">Kullanıcı</span>.</h1>
+            <p class="subheading">Bugün de kelime dağarcığını aralıklı tekrarla kalıcı hale getir.</p>
+          </div>
+          <button class="primary-button" data-go="study"><span>+</span> Çalışmaya başla</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel daily-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">GÜNLÜK HEDEF</p><h2>Bugünün temposu</h2></div>
+            </div>
+            <div class="daily-body">
+              <div class="ring" id="goal-ring" style="--value:0">
+                <div><strong id="completed-count">0</strong><span>/ <b id="goal-display">20</b> kelime</span></div>
+              </div>
+              <div class="daily-stats">
+                <div><span class="status-dot green"></span><div><strong id="stat-reviewed">0</strong><small>Bugün tekrar edildi</small></div></div>
+                <div><span class="status-dot blue"></span><div><strong id="stat-total">0</strong><small>Toplam Kütüphane · <span id="stat-mastered">0</span> kalıcı (21+ gün)</small></div></div>
+                <div class="next-session"><small>Sonraki oturum</small><strong id="next-session-text">—</strong></div>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span><i class="tiny-check">✓</i> SRS algoritması devrede</span>
+              <span class="muted" id="stat-due-text">0 kelime tekrar bekliyor</span>
+            </div>
+          </article>
+
+          <article class="panel review-panel">
+            <div class="review-icon">↻</div>
+            <div class="review-copy">
+              <p class="eyebrow">SRS HIZLI TEKRAR</p>
+              <h2>Tekrar zamanı gelen<br><mark><span id="due-badge-count">0</span> kelime</mark> var.</h2>
+              <p>Hafızayı tazelemek için SuperMemo SM-2 algoritması devrede.</p>
+            </div>
+            <button class="secondary-button" data-go="study">Hemen tekrar et <span>→</span></button>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">ÇALIŞMA GEÇMİŞİ</p><h2>Son 14 günde günlük tekrar sayısı</h2></div>
+            </div>
+            <div class="chart" id="history-chart" role="img" aria-label="Son 14 günün tekrar sayıları"></div>
+            <table class="sr-only" id="history-table"><caption>Son 14 günün tekrar sayıları</caption><thead><tr><th>Gün</th><th>Tekrar</th><th>Doğru</th></tr></thead><tbody></tbody></table>
+          </article>
+          <article class="panel tip-panel">
+            <span class="tip-label">İLERLEME ÖZETİ</span>
+            <span class="tip-quote">“</span>
+            <p id="progress-summary">Yükleniyor...</p>
+            <div class="tip-line"></div>
+            <small id="quiz-summary">Henüz alıştırma testi çözmedin.</small>
+          </article>
+        </div>
+
+        <section class="section-block">
+          <div class="section-title">
+            <div><p class="eyebrow">ÇALIŞMA ALANLARI</p><h2>Bugün neye odaklanalım?</h2></div>
+          </div>
+          <div class="category-grid">
+            <button class="category-card science" onclick="filterStudyCategory('YÖKDİL Fen')">
+              <div class="category-top"><span class="category-icon">⌬</span><span class="category-arrow">↗</span></div>
+              <div><strong>YÖKDİL Fen</strong><small id="cat-yokdil-count">Fen bilimleri kelimeleri</small></div>
+            </button>
+            <button class="category-card general" onclick="filterStudyCategory('YDS 2026/1')">
+              <div class="category-top"><span class="category-icon">▥</span><span class="category-arrow">↗</span></div>
+              <div><strong>YDS Genel Akademik</strong><small id="cat-yds-count">Yüksek Frekanslı Kelimeler</small></div>
+            </button>
+            <button class="category-card health" onclick="filterStudyCategory('all')">
+              <div class="category-top"><span class="category-icon">♥</span><span class="category-arrow">↗</span></div>
+              <div><strong>Tüm Kelimeler</strong><small>Karışık Tekrar Havuzu</small></div>
+            </button>
+            <button class="category-card social" data-go="practice">
+              <div class="category-top"><span class="category-icon">✓</span><span class="category-arrow">↗</span></div>
+              <div><strong>Alıştırma Merkezi</strong><small>10 Soruluk Çoktan Seçmeli Test</small></div>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- 2. STUDY / SRS FLASHCARD VIEW -->
+      <section class="view" id="study-view">
+        <div class="study-head">
+          <div>
+            <p class="eyebrow">SRS ARALIKLI TEKRAR OTURUMU</p>
+            <h1 id="study-session-title">YDS / YÖKDİL Kelimeleri</h1>
+            <p class="subheading" id="study-session-subtitle">Bugünkü tekrar seti · Yükleniyor...</p>
+          </div>
+          <div class="session-progress">
+            <span id="study-progress-text">0 / 0</span>
+            <div><i id="study-progress-bar" style="width: 0%;"></i></div>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcard">
+            <!-- Front Face -->
+            <div class="card-face card-front">
+              <div class="card-top">
+                <span class="label-chip" id="card-tag">AKADEMİK KELİME</span>
+                <span class="label-chip" id="card-srs-info"></span>
+              </div>
+              <div class="word-center">
+                <div class="word-line">
+                  <h2 id="card-word">Loading...</h2>
+                  <button class="sound-button" id="card-tts-btn" title="Telaffuzu Dinle (TTS)">◖</button>
+                </div>
+                <p class="phonetic" id="card-phonetic">/loading/</p>
+                <div class="word-meta">
+                  <span class="part adj" id="card-pos">adj.</span>
+                  <span class="frequency" id="card-level">Seviye: B2</span>
+                </div>
+              </div>
+              <button class="flip-button" id="flip-button">Kartı çevir <span>↗</span></button>
+            </div>
+
+            <!-- Back Face -->
+            <div class="card-face card-back">
+              <div class="card-top">
+                <span class="label-chip">ANLAMI & KULLANIMI</span>
+                <button class="icon-button" id="back-button" aria-label="Kartın ön yüzüne dön">↶</button>
+              </div>
+              <div class="meaning">
+                <small>TÜRKÇE KARŞILIĞI</small>
+                <h2 id="card-translation">—</h2>
+                <div class="detail-row">
+                  <div>
+                    <small>EŞ ANLAMLILAR</small>
+                    <p id="card-synonyms">—</p>
+                  </div>
+                  <div>
+                    <small>KALIP KULLANIM</small>
+                    <p id="card-collocation">—</p>
+                  </div>
+                </div>
+                <div class="example">
+                  <small>ÖRNEK CÜMLE</small>
+                  <p id="card-example">—</p>
+                  <span id="card-ex-trans"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-done" id="study-done" hidden>
+          <p id="study-done-text"></p>
+          <button type="button" class="primary-button" id="study-extra-btn">Ek tekrar yap (+20 kelime) <span>→</span></button>
+        </div>
+
+        <div class="rating-bar" id="study-rating-bar">
+          <p>Bu kelimeyi ne kadar hatırladın?</p>
+          <div class="rating-buttons">
+            <button class="rating again" onclick="rateFlashcard(1)">✕ <span>Hatırlamadım (1 Gün)</span></button>
+            <button class="rating hard" onclick="rateFlashcard(3)">~ <span>Zorlandım (Kısa Aralık)</span></button>
+            <button class="rating easy" onclick="rateFlashcard(5)">✓ <span>Kolaydı (Uzun Aralık)</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOCUS / ODAKLANMA MODU VIEW -->
+      <section class="view" id="focus-view">
+        <div class="study-head" style="margin-bottom: 24px;">
+          <div>
+            <p class="eyebrow">DİKKATSİZ ÇALIŞMA & GELİŞİM</p>
+            <h1>Odaklanma Modu</h1>
+            <p class="subheading">Dikkati dağıtan unsurları kapat, zamanlayıcı ve klavyenle maksimum verimle çalış.</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="tab-btn active" id="btn-tab-pomodoro" onclick="switchFocusSubTab('pomodoro')">🧘 Zen Pomodoro</button>
+            <button type="button" class="tab-btn" id="btn-tab-sprint" onclick="switchFocusSubTab('sprint')">⚡ 60s Sprint</button>
+          </div>
+        </div>
+
+        <!-- 1. ZEN POMODORO SECTION -->
+        <div id="focus-pomodoro-subview">
+          <!-- Pomodoro Control Bar -->
+          <div style="background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div id="pomodoro-done-note" class="inline-note" hidden>⏰ Süre doldu! 5 dakika mola ver.</div>
+              <div id="pomodoro-clock" style="font:800 28px 'Plus Jakarta Sans'; color:var(--indigo); letter-spacing:1px;">25:00</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="primary-button" id="btn-pomodoro-toggle" onclick="togglePomodoro()" style="padding:7px 16px; font-size:12px;">Başlat ▶</button>
+                <button type="button" style="background:var(--paper); border:1px solid var(--line); border-radius:7px; padding:7px 12px; font-size:11px; font-weight:600; color:var(--muted);" onclick="resetPomodoro()">Sıfırla ↺</button>
+              </div>
+            </div>
+
+            <!-- Presets -->
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:11px; color:var(--muted); font-weight:600;">Süre:</span>
+              <button type="button" class="pomodoro-preset active" onclick="setPomodoroDuration(25)">25 dk</button>
+              <button type="button" class="pomodoro-preset" onclick="setPomodoroDuration(15)">15 dk</button>
+              <button type="button" class="pomodoro-preset" onclick="setPomodoroDuration(10)">10 dk</button>
+              <button type="button" class="pomodoro-preset" onclick="setPomodoroDuration(5)">5 dk</button>
+            </div>
+
+            <!-- Zen Fullscreen Button -->
+            <button type="button" class="primary-button" onclick="toggleZenFullscreen()" style="background:#1e293b; border:1px solid #334155; padding:7px 14px; font-size:11px;">⛶ Zen Tam Ekran</button>
+          </div>
+
+          <!-- Zen Study Card -->
+          <div class="flashcard-wrap" style="margin-top:10px;">
+            <div class="flashcard" id="zen-flashcard">
+              <!-- Front Face -->
+              <div class="card-face card-front" style="padding:36px;">
+                <div class="card-top">
+                  <span class="label-chip" id="zen-card-tag">ZEN ODAK</span>
+                  <span style="font-size:11px; font-weight:700; color:var(--indigo);" id="zen-counter">0 / 0</span>
+                </div>
+                <div class="word-center" style="margin-top:60px;">
+                  <div class="word-line">
+                    <h2 id="zen-word" style="font-size:46px;">Yükleniyor...</h2>
+                    <button class="sound-button" id="zen-tts-btn" title="Telaffuzu Dinle (P tuşu)">◖</button>
+                  </div>
+                  <p class="phonetic" id="zen-phonetic"></p>
+                  <div class="word-meta">
+                    <span class="part adj" id="zen-pos">akademik</span>
+                    <span class="frequency" id="zen-level">Seviye: B2</span>
+                  </div>
+                </div>
+                <button class="flip-button" id="zen-flip-btn" onclick="flipZenCard()">Kartı Çevir [Boşluk] <span>↗</span></button>
+              </div>
+
+              <!-- Back Face -->
+              <div class="card-face card-back" style="padding:36px;">
+                <div class="card-top">
+                  <span class="label-chip">ANLAM & KULLANIM</span>
+                  <button class="icon-button" onclick="flipZenCard()" title="Ön Yüze Dön">↶</button>
+                </div>
+                <div class="meaning" style="margin-top:40px;">
+                  <small>TÜRKÇE KARŞILIĞI</small>
+                  <h2 id="zen-translation" style="font-size:32px; color:var(--indigo);">—</h2>
+                  <div class="detail-row" style="margin-top:20px;">
+                    <div>
+                      <small>KATEGORİ</small>
+                      <p id="zen-category">YDS 2026/1</p>
+                    </div>
+                    <div>
+                      <small>ARALIKLI TEKRAR</small>
+                      <p id="zen-srs-status">İlk Tekrar</p>
+                    </div>
+                  </div>
+                  <div class="example" style="margin-top:20px;">
+                    <small>ÖRNEK CÜMLE</small>
+                    <p id="zen-example">—</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyboard Shortcuts Rating Bar -->
+          <div class="rating-bar">
+            <div class="rating-buttons" style="margin-bottom: 12px;">
+              <button class="rating again" onclick="rateZenCard(1)">✕ <span>[1] Hatırlamadım</span></button>
+              <button class="rating hard" onclick="rateZenCard(3)">~ <span>[2] Zorlandım</span></button>
+              <button class="rating easy" onclick="rateZenCard(5)">✓ <span>[3] Kolaydı</span></button>
+            </div>
+            <div style="display:flex; justify-content:center; gap:16px; color:var(--muted); font-size:11px; font-weight:600;">
+              <span>⌨️ <kbd style="background:var(--panel); border:1px solid var(--line); padding:2px 6px; border-radius:4px;">Boşluk</kbd> Çevir</span>
+              <span><kbd style="background:var(--panel); border:1px solid var(--line); padding:2px 6px; border-radius:4px;">1, 2, 3</kbd> Puanla</span>
+              <span><kbd style="background:var(--panel); border:1px solid var(--line); padding:2px 6px; border-radius:4px;">P</kbd> Telaffuz</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 60-SECOND RAPID SPRINT SUBVIEW -->
+        <div id="focus-sprint-subview" style="display:none;">
+          <div style="background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; max-width:760px; margin:0 auto; text-align:center;">
+            
+            <!-- Sprint Start Screen -->
+            <div id="sprint-intro">
+              <span style="font-size:48px;">⚡</span>
+              <h2 style="font:800 26px 'Plus Jakarta Sans'; margin:12px 0 8px;">60 Saniyelik Kelime Sprinti</h2>
+              <p style="color:var(--muted); font-size:13px; max-width:440px; margin:0 auto 24px; line-height:1.6;">
+                Süre bitmeden olabildiğince çok kelimenin Türkçe karşılığını doğru bil! Doğru serisi yaptıkça ekstra puan kazanırsın.
+              </p>
+              <button type="button" class="primary-button" onclick="startSprintGame()" style="padding:14px 32px; font-size:14px;">Sprinti Başlat (60s) 🚀</button>
+              <p class="inline-note" id="sprint-note"></p>
+            </div>
+
+            <!-- Sprint Active Game Screen -->
+            <div id="sprint-game" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:24px;">
+                <div style="text-align:left;">
+                  <small style="color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1px;">KALAN SÜRE</small>
+                  <div id="sprint-timer" style="font:800 28px 'Plus Jakarta Sans'; color:#ef4444;">60s</div>
+                </div>
+                <div>
+                  <small style="color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1px;">SERİ (STREAK)</small>
+                  <div id="sprint-streak" style="font:800 24px 'Plus Jakarta Sans'; color:#f59e0b;">🔥 0</div>
+                </div>
+                <div style="text-align:right;">
+                  <small style="color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1px;">SKOR</small>
+                  <div id="sprint-score" style="font:800 28px 'Plus Jakarta Sans'; color:var(--indigo);">0</div>
+                </div>
+              </div>
+
+              <!-- Question Word -->
+              <small style="color:var(--muted); font-size:11px; font-weight:700; letter-spacing:1px;">BU KELİMENİN ANLAMI NEDİR?</small>
+              <h2 id="sprint-target-word" style="font:800 38px 'Plus Jakarta Sans'; margin:12px 0 28px; color:var(--ink);">Abandon</h2>
+
+              <!-- Options Grid -->
+              <div class="options" id="sprint-options" style="margin-bottom:18px;"></div>
+            </div>
+
+            <!-- Sprint Result Screen -->
+            <div id="sprint-results" style="display:none;">
+              <span style="font-size:48px;">🏆</span>
+              <h2 style="font:800 28px 'Plus Jakarta Sans'; margin:12px 0 6px;">Süre Doldu! Harika İş!</h2>
+              <p style="color:var(--muted); font-size:13px; margin-bottom:24px;">60 saniyelik odak sprintini tamamladın.</p>
+              
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:28px;">
+                <div style="background:var(--paper); padding:16px; border-radius:10px; border:1px solid var(--line);">
+                  <small style="color:var(--muted); font-size:10px;">Toplam Puan</small>
+                  <strong id="res-score" style="display:block; font:800 24px 'Plus Jakarta Sans'; color:var(--indigo); margin-top:4px;">0</strong>
+                </div>
+                <div style="background:var(--paper); padding:16px; border-radius:10px; border:1px solid var(--line);">
+                  <small style="color:var(--muted); font-size:10px;">Doğru / Toplam</small>
+                  <strong id="res-correct" style="display:block; font:800 24px 'Plus Jakarta Sans'; color:#10b981; margin-top:4px;">0 / 0</strong>
+                </div>
+                <div style="background:var(--paper); padding:16px; border-radius:10px; border:1px solid var(--line);">
+                  <small style="color:var(--muted); font-size:10px;">En Uzun Seri</small>
+                  <strong id="res-max-streak" style="display:block; font:800 24px 'Plus Jakarta Sans'; color:#f59e0b; margin-top:4px;">0</strong>
+                </div>
+              </div>
+
+              <button type="button" class="primary-button" onclick="startSprintGame()" style="padding:12px 28px;">Tekrar Oyna ↻</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRACTICE / QUIZ VIEW -->
+      <section class="view" id="practice-view">
+        <div class="practice-head">
+          <div>
+            <p class="eyebrow">PRATİK & ALIŞTIRMA MERKEZİ</p>
+            <h1>Bilgini Sınayalım</h1>
+            <p class="subheading">Kütüphanendeki kelimelerden otomatik üretilen çoktan seçmeli test.</p>
+          </div>
+          <div class="practice-score">
+            <strong id="quiz-score-display">00</strong>
+            <span id="quiz-score-total">/ 10 Doğru</span>
+          </div>
+        </div>
+
+        <div id="practice-card-container">
+          <article class="practice-card" id="quiz-card">
+            <div class="question-meta">
+              <span id="quiz-q-num">SORU 01 / 10</span>
+              <span id="quiz-category">YDS Genel Akademik</span>
+            </div>
+            <h2 id="quiz-q-text">Sorular yükleniyor...</h2>
+            <div class="options" id="quiz-options"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="explanation" id="quiz-explanation" style="display: none;">
+              <span>?</span>
+              <div>
+                <strong>İpucu & Çözüm</strong>
+                <p id="quiz-hint-text"></p>
+              </div>
+            </div>
+            <button class="primary-button" id="next-question-btn" style="display:none; margin-top:20px; width:100%;">Sonraki Soru <span>→</span></button>
+          </article>
+          <article class="practice-card quiz-history">
+            <div class="question-meta"><span>GEÇMİŞ TESTLER</span><span id="quiz-best"></span></div>
+            <ul id="quiz-history-list"><li>Henüz test çözmedin.</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. LIBRARY VIEW -->
+      <section class="view" id="library-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">KELİME KÜTÜPHANEM</p>
+            <h1>Kelimelerin Burada.</h1>
+            <p class="subheading">Kendi kelimeni ekle, anında ara, filtrele ve aralıklı tekrar havuzuna dahil et.</p>
+          </div>
+        </div>
+
+        <form class="word-entry-form" id="word-entry-form">
+          <input id="entry-word" placeholder="İngilizce kelime *" required>
+          <input id="entry-translation" placeholder="Türkçe karşılığı *" required>
+          <select id="entry-list" aria-label="Kelime listesi">
+            <option value="YDS 2026/1">YDS listesine ekle</option>
+            <option value="YÖKDİL Fen">YÖKDİL Fen listesine ekle</option>
+            <option value="İkisine de">İki listeye de ekle</option>
+            <option value="Genel Akademik">Genel Akademik listesine ekle</option>
+          </select>
+          <input id="entry-example" placeholder="Örnek cümle (isteğe bağlı)">
+          <button class="primary-button" type="submit">Kelimeyi Ekle <span>+</span></button>
+        </form>
+
+        <div class="library-toolbar">
+          <span id="library-count">0 kelime</span>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button type="button" class="primary-button" id="open-import-modal-btn" style="padding: 7px 12px; font-size: 11px; background: #4f46e5;">📂 Toplu TXT Yükle</button>
+            <input type="text" id="library-search" placeholder="🔍 Kelime veya anlam ara..." style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); font-size: 11px; background: var(--panel); color: var(--ink);">
+            <select id="library-filter" aria-label="Kütüphane filtresi">
+              <option value="all">Tüm Kategoriler</option>
+              <option value="YDS 2026/1">YDS</option>
+              <option value="YÖKDİL Fen">YÖKDİL Fen</option>
+              <option value="Genel Akademik">Genel Akademik</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- BULK IMPORT MODAL -->
+        <div id="bulk-import-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; place-items:center; backdrop-filter:blur(4px);">
+          <div style="background:var(--panel); border:1px solid var(--line); border-radius:14px; max-width:560px; width:90%; padding:28px; box-shadow:0 20px 40px rgba(0,0,0,0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h2 style="font:700 18px 'Plus Jakarta Sans'; margin:0;">📂 Toplu Kelime İçe Aktarma (TXT)</h2>
+              <button type="button" id="close-import-modal-btn" style="background:none; border:none; color:var(--muted); font-size:22px; cursor:pointer;">✕</button>
+            </div>
+            <p style="color:var(--muted); font-size:12px; margin-bottom:14px; line-height:1.5;">
+              TXT dosyanızı seçin veya kelimelerinizi aşağıdaki kutuya yapıştırın. <br>
+              <strong>Format örneği:</strong> <code>kelime - türkçe anlamı - örnek cümle</code> veya <code>kelime : anlam</code>
+            </p>
+            <div style="margin-bottom:12px;">
+              <input type="file" id="txt-file-input" accept=".txt" style="font-size:11px; color:var(--ink); margin-bottom:10px;">
+              <select id="bulk-import-cat" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:8px; font-size:11px; background:var(--paper); color:var(--ink); margin-bottom:10px;">
+                <option value="YDS 2026/1">Kategori: YDS 2026/1</option>
+                <option value="YÖKDİL Fen">Kategori: YÖKDİL Fen</option>
+                <option value="İkisine de">Kategori: İkisine de</option>
+                <option value="Genel Akademik">Kategori: Genel Akademik</option>
+              </select>
+              <textarea id="bulk-import-textarea" rows="7" placeholder="Örnek:&#10;abandon - terk etmek - They abandoned the plan.&#10;abundant - bol, bereketli - Abundant resources.&#10;acquire : edinmek" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:12px; background:var(--paper); color:var(--ink); font-family:monospace; resize:vertical;"></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+              <button type="button" id="cancel-import-btn" style="padding:8px 16px; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; font-weight:600;">İptal</button>
+              <button type="button" id="submit-bulk-import-btn" class="primary-button" style="padding:8px 18px; font-size:12px;">Veritabanına Aktar <span>→</span></button>
+            </div>
+            <p id="bulk-import-status" style="font-size:11px; margin-top:10px; min-height:16px; font-weight:600;"></p>
+          </div>
+        </div>
+
+        <!-- KELİME DÜZENLEME PENCERESİ -->
+        <div class="modal-backdrop" id="edit-word-modal" hidden>
+          <form class="modal-card" id="edit-word-form">
+            <div class="modal-head">
+              <h2>✎ Kelimeyi Düzenle</h2>
+              <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+            </div>
+            <div class="modal-grid">
+              <label>İngilizce kelime *<input id="edit-word" required maxlength="100"></label>
+              <label>Türkçe karşılığı *<input id="edit-translation" required maxlength="300"></label>
+              <label>Telaffuz<input id="edit-phonetic" maxlength="100" placeholder="/əˈbæn.dən/"></label>
+              <label>Kelime türü
+                <select id="edit-pos">
+                  <option value="n.">isim (n.)</option><option value="v.">fiil (v.)</option>
+                  <option value="adj.">sıfat (adj.)</option><option value="adv.">zarf (adv.)</option>
+                  <option value="phr.">kalıp (phr.)</option>
+                </select>
+              </label>
+              <label>Seviye
+                <select id="edit-level"><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+              </label>
+              <label>Kategori
+                <select id="edit-category">
+                  <option value="YDS 2026/1">YDS</option><option value="YÖKDİL Fen">YÖKDİL Fen</option>
+                  <option value="İkisine de">İkisine de</option><option value="Genel Akademik">Genel Akademik</option>
+                </select>
+              </label>
+              <label class="wide">Eş anlamlılar<input id="edit-synonyms" maxlength="300" placeholder="desert · give up"></label>
+              <label class="wide">Kalıp kullanım<input id="edit-collocation" maxlength="300" placeholder="abandon a plan"></label>
+              <label class="wide">Örnek cümle<textarea id="edit-example" rows="2" maxlength="1000"></textarea></label>
+            </div>
+            <p class="form-error" id="edit-word-error"></p>
+            <div class="modal-actions">
+              <button type="button" class="ghost-button" data-close-modal>İptal</button>
+              <button type="submit" class="primary-button">Kaydet</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="library-grid" id="library-grid">
+          <div class="empty-state"><span>▤</span><h2>Henüz kayıtlı kelime yok</h2><p>İlk kelimeni yukarıdaki alandan ekleyerek kendi çalışma listeni oluştur.</p></div>
+        </div>
+      </section>
+
+      <!-- 5. SETTINGS VIEW -->
+      <section class="view" id="settings-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">HESAP & ÇALIŞMA AYARLARI</p>
+            <h1>Çalışma Tercihlerin</h1>
+            <p class="subheading">Günlük hedefini, sınav planını ve temasını özelleştir.</p>
+          </div>
+        </div>
+
+        <form class="settings-list" id="settings-form">
+          <label>
+            <strong>Günlük kelime hedefi</strong>
+            <select id="daily-goal">
+              <option value="10">10 kelime</option>
+              <option value="15">15 kelime</option>
+              <option value="20" selected>20 kelime</option>
+              <option value="30">30 kelime</option>
+            </select>
+          </label>
+          <label>
+            <strong>Sınav tercihi</strong>
+            <select id="exam-choice">
+              <option value="YDS 2026/1" selected>YDS 2026/1</option>
+              <option value="YÖKDİL Fen">YÖKDİL Fen</option>
+              <option value="TOEFL / IELTS">TOEFL / IELTS</option>
+              <option value="Genel Akademik">Genel Akademik</option>
+            </select>
+          </label>
+          <label>
+            <strong>Sınav tarihi <small class="setting-hint">Geri sayım bu tarihe göre yapılır</small></strong>
+            <input type="date" id="exam-date">
+          </label>
+          <div>
+            <strong>Karanlık Mod (Dark Theme)</strong>
+            <button type="button" class="primary-button" id="toggle-theme-btn" style="padding: 6px 14px; font-size: 11px;">Temayı Değiştir</button>
+          </div>
+          <button class="primary-button settings-save" type="submit">Tercihleri Kaydet</button>
+          <p class="settings-status" id="settings-status"></p>
+        </form>
+
+        <form class="settings-list account-form" id="account-form">
+          <div class="settings-section-title">
+            <strong>Hesap</strong>
+            <span id="account-email-label"></span>
+          </div>
+          <p class="demo-notice" id="demo-notice" hidden>
+            Şu an <b>ortak demo hesabındasın</b>. Çalışmaların kaybolmasın diye kendi e-postanı ve bir şifre girerek
+            bu hesabı kalıcı hesabına çevirebilirsin. İlerlemen aynen korunur.
+          </p>
+          <label><strong>Adın</strong><input id="account-name" maxlength="80" autocomplete="name"></label>
+          <label><strong>E-posta</strong><input id="account-email" type="email" maxlength="200" autocomplete="email"></label>
+          <label id="current-password-row"><strong>Mevcut şifre <small class="setting-hint">E-posta veya şifre değiştirmek için gerekli</small></strong><input id="account-current-password" type="password" autocomplete="current-password"></label>
+          <label><strong>Yeni şifre <small class="setting-hint">Değiştirmeyeceksen boş bırak</small></strong><input id="account-new-password" type="password" minlength="6" autocomplete="new-password"></label>
+          <button class="primary-button settings-save" type="submit" id="account-save-btn">Hesabı Güncelle</button>
+          <p class="settings-status" id="account-status"></p>
+        </form>
+
+        <form class="settings-list danger-zone" id="delete-account-form">
+          <div class="settings-section-title"><strong>Hesabı sil</strong><span>Tüm kelimelerin ve çalışma geçmişin kalıcı olarak silinir.</span></div>
+          <label id="delete-password-row"><strong>Şifren</strong><input id="delete-password" type="password" autocomplete="current-password"></label>
+          <button class="danger-button settings-save" type="submit">Hesabımı kalıcı olarak sil</button>
+          <p class="form-error" id="delete-status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

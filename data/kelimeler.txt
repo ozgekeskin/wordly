@@ -1,0 +1,100 @@
+Abandon - Terk etmek
+Abundant - Bol, bereketli
+Access - Erişim
+Accommodate - Barındırmak, uyum sağlamak
+Accumulate - Birikmek, toplamak
+Accurate - Kesin, doğru
+Acquire - Elde etmek, kazanmak
+Adapt - Uyarlamak, adapte olmak
+Adequate - Yeterli, uygun
+Adjacent - Bitişik, komşu
+Advocate - Savunmak, desteklemek
+Affect - Etkilemek
+Allocate - Tahsis etmek, ayırmak
+Alter - Değiştirmek
+Alternative - Alternatif, seçenek
+Ambiguous - Belirsiz, iki anlamlı
+Amend - Değiştirmek, düzeltmek (kanun vb.)
+Analyze - Analiz etmek
+Anticipate - Beklemek, ummak
+Apparent - Açık, bariz
+Approach - Yaklaşım, yaklaşmak
+Approximate - Yaklaşık
+Arbitrary - Gelişigüzel, keyfi
+Assess - Değerlendirmek
+Assume - Varsaymak
+Assure - Garanti etmek, temin etmek
+Attain - Ulaşmak, elde etmek
+Attribute - Bağlamak, atfetmek
+Benefit - Fayda, yarar
+Brief - Kısa, öz
+Capable - Yetenekli, yeterli
+Capacity - Kapasite, hacim
+Cease - Durdurmak, sona ermek
+Challenge - Meydan okumak, zorluk
+Clarify - Açıklığa kavuşturmak
+Coincide - Aynı zamana denk gelmek
+Collapse - Çökmek
+Commence - Başlamak
+Commit - Adamak, suç işlemek
+Compatible - Uyumlu
+Compensate - Telafi etmek
+Compile - Derlemek
+Complicate - Karmaşıklaştırmak
+Component - Bileşen, parça
+Comprehend - Anlamak, kavramak
+Comprehensive - Kapsamlı
+Conceive - Tasarlamak, düşünmek
+Concentrate - Odaklanmak
+Concept - Kavram
+Conclude - Sonuç çıkarmak
+Conduct - Yürütmek, yönetmek (deney, araştırma)
+Confirm - Onaylamak
+Conflict - Çatışma, anlaşmazlık
+Conform - Uymak, uyum sağlamak
+Consent - Rıza, onay
+Consequence - Sonuç
+Considerable - Önemli, dikkate değer
+Consist - -den oluşmak
+Constant - Sürekli, sabit
+Constitutional - Anayasal, yapısal
+Constraint - Kısıtlama, baskı
+Construct - İnşa etmek, kurmak
+Consume - Tüketmek
+Contemporary - Çağdaş, akran
+Context - Bağlam, durum
+Contradict - Çelişmek
+Contribute - Katkıda bulunmak
+Controversy - Tartışma, anlaşmazlık
+Convene - Toplanmak, bir araya gelmek
+Convince - İkna etmek
+Core - Çekirdek, temel
+Corporate - Kurumsal
+Crucial - Çok önemli, kritik
+Decade - Onyıl
+Decline - Düşüş, reddetmek
+Deduce - Sonuç çıkarmak
+Defend - Savunmak
+Define - Tanımlamak
+Demonstrate - Göstermek, kanıtlamak
+Deny - İnkar etmek
+Depress - Bastırmak, üzmek
+Derive - Türetmek, -den elde etmek
+Design - Tasarım, tasarlamak
+Detect - Tespit etmek
+Determine - Belirlemek, karar vermek
+Deviate - Sapmak, yön değiştirmek
+Device - Alet, cihaz
+Devote - Adamak
+Differentiate - Ayırt etmek
+Dimension - Boyut
+Diminish - Azalmak, eksiltmek
+Discrete - Ayrık, farklı
+Discriminate - Ayrımcılık yapmak
+Displace - Yerinden etmek
+Display - Göstermek, sergilemek
+Dispose - Elden çıkarmak, atmak
+Distinct - Belirgin, farklı
+Distort - Çarpıtmak, bozmak
+Distribute - Dağıtmak
+Diverse - Çeşitli, farklı
